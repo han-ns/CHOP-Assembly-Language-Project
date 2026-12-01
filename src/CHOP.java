@@ -30,12 +30,24 @@ public class CHOP
 
         public void setData(String val, int errorLine) throws Exception
         {
-            if (val.substring(0,1).equals("0x"))
+            String Ox = "0x";
+            if (val.substring(0,1).equals(Ox))
             {
                 //TODO check is 8 bit
                 try
                 {
-                    this._data = hexToInt(val.substring(2, 3), errorLine);
+                    if (hexToInt(val.substring(2, 3), errorLine) >= 0 && hexToInt(val.substring(2, 3), errorLine) <= 16)
+                    {
+                        this._data = hexToInt(val.substring(2, 3), errorLine);
+                    }
+                    else throw new Exception((String.format("""
+                                    Failed Attempt to parse hex value '%s' at line %d of file, \
+                                    hex is not an 8 bit value.\s
+                                   \s""",
+                            val,
+                            errorLine)));
+
+
                 }
                 catch (Exception _)
                 {
